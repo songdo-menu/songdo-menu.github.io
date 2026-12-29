@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sheet</title>
+<style>body{margin:0;font:16px sans-serif}.item{height:90px;border-top:1px solid #ddd;padding:8px}header{position:sticky;top:0;background:#fff;padding:12px}.dock{position:fixed;left:0;right:0;bottom:0;padding:12px;background:#fff}button{padding:14px}dialog{position:fixed;margin:auto auto 0;width:100%;max-width:none;height:50vh;border:0;box-sizing:border-box}dialog::backdrop{background:#0d1620a6}</style></head>
+<body><header><button data-t="All sections">All sections</button></header><main></main><div class="dock"><button data-t="Language">Language: English</button> <button data-t="Choose">Choose what you don’t eat</button></div><dialog></dialog>
+<script>
+// 메뉴판 코드 없이 긴 본문과 창 하나. 앱 안 브라우저에서 창이 안 그려지는 일이 이 페이지에서도 나는지 견준다
+document.querySelector('main').innerHTML=Array.from({length:80},(_,i)=>`<div class="item"><b>item ${i}</b><br>some text for the item</div>`).join('');
+const d=document.querySelector('dialog');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return d.close();d.innerHTML=`<h2>${b.dataset.t}</h2><button data-x="1">Close</button>${b.dataset.t==='Language'&&location.search==='?cjk'?'<p>한국어</p><p>中文</p><p>Tiếng Việt</p><p>日本語</p>':'<p>one</p><p>two</p><p>three</p>'}`;d.showModal()});
+</script></body></html>

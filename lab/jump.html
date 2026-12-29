@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>jump</title>
+<style>body{margin:0;font:16px sans-serif}.top{padding:12px;box-sizing:border-box;overflow:hidden}section{box-sizing:border-box;overflow:hidden}section+section{margin-top:18px}.item{height:90px;border-top:1px solid #ddd;padding:8px;box-sizing:border-box}.tabs{position:sticky;top:0;background:#fff;display:flex;border-bottom:1px solid #ccc}.scr{display:flex;gap:20px;overflow-x:auto;flex:1}.scr a{padding:14px 0;white-space:nowrap}.dock{position:fixed;left:0;right:0;bottom:0;padding:12px;background:#fff}button{padding:14px}dialog{position:fixed;margin:auto auto 0;width:100%;max-width:none;height:50vh;border:0;box-sizing:border-box}dialog button{display:block}dialog::backdrop{background:#0d1620a6}</style></head>
+<body><div class="top"><h1>Simple page</h1></div><nav class="tabs"><div class="scr"></div><button data-t="1">All sections</button></nav><main></main><footer></footer><div class="dock">dock</div><dialog></dialog><script>
+// 메뉴판 코드 없이, 길이와 옮기는 거리와 순서만 메뉴판과 같게 한 페이지. 뒤로가기로 창을 닫은 바로 뒤에 부드럽게 옮긴다
+history.scrollRestoration='manual';const $=s=>document.querySelector(s),d=$('dialog');let go=null;
+fetch('/geom').then(r=>r.json()).catch(()=>0).then(g=>{if(!g.h)g={first:293,h:[682,456,546,282],total:3108}; // 메뉴판에서 잰 값
+  const n=g.h?.length||5,h=g.h||Array(n).fill(900),C=h.map((_,k)=>k==0?'Soups & stews':k==n-1?'Drinks':'Section '+k);
+  if(g.first)$('.top').style.height=Math.max(60,g.first-$('.tabs').offsetHeight)+'px';
+  $('.scr').innerHTML=C.map((c,k)=>`<a href="#c${k}">${c}</a>`).join('');
+  $('main').innerHTML=C.map((c,k)=>`<section id="c${k}" style="height:${h[k]}px"><h2>${c}</h2>`+Array.from({length:Math.ceil(h[k]/90)},(_,i)=>`<div class="item"><b>${c} ${i}</b><br>some text for the item</div>`).join('')+'</section>').join('');
+  if(g.total)$('footer').style.height=Math.max(0,g.total-document.documentElement.scrollHeight)+'px';
+  $('footer').style.height=(parseInt($('footer').style.height)||0)+'px';
+  d.innerHTML='<button data-x="1">Close</button>'+C.map((c,k)=>`<button data-g="${k}">${c}</button>`).join('');
+});
+const jump=k=>{const s=document.getElementById('c'+k);scrollTo({top:s.getBoundingClientRect().top+scrollY-$('.tabs').offsetHeight+1,behavior:'smooth'})};
+addEventListener('popstate',()=>{if(d.open)d.close();if(go!==null){const k=go;go=null;jump(k)}});
+document.addEventListener('click',e=>{const b=e.target.closest('button,.scr a');if(!b)return;if(b.matches('a')){e.preventDefault();return jump(b.hash.slice(2))}if(b.dataset.x)return history.back();if(b.dataset.g){go=b.dataset.g;return history.back()}history.pushState(1,'');d.showModal()});
+</script></body></html>

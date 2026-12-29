@@ -1,0 +1,26 @@
+/* 시안 A harbor: 인천 블루(Pantone 300C) 머리띠 + 사진 목록 */
+[data-theme=harbor] .top{background:var(--brand);color:#fff;padding-bottom:18px}[data-theme=harbor] .top :is(.about,.how){color:#fff}[data-theme=harbor] .lang{background:#fff;color:#17202b}
+[data-theme=harbor] h1{font-size:22px}[data-theme=harbor] :is(.top,.tabs){box-shadow:0 0 0 100vmax var(--full);clip-path:inset(0 -100vmax)}[data-theme=harbor] .top{--full:var(--brand)}[data-theme=harbor] .tabs{--full:#fff;border-image:linear-gradient(var(--line),var(--line)) 1/0 0 1px/0 100vmax}[data-theme=harbor] #app{max-width:560px}[data-theme=harbor] section+section{box-shadow:none;border-top:10px solid;border-image:linear-gradient(var(--soft),var(--soft)) 1/10px 0 0/0 100vmax}[data-theme=harbor] footer{box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}[data-theme=harbor] .cta{max-width:528px}[data-theme=harbor] .dock .cta{max-width:452px}[data-theme=harbor] .tabs a[aria-current]{color:var(--brand)}[data-theme=harbor] .ul{height:3px;background:var(--brand)}
+[data-theme=harbor] body{background:#fff}[data-theme=harbor] .note{background:#e8f1fa}
+
+/* 시안 B signal: 흰 바탕, 작은 사진, 테이블오더 앱에 가장 가까운 목록 */
+[data-theme=signal]{--ink:#1b2430;--brand:#1b2430;--r:14px}[data-theme=signal] .ph{width:88px;height:88px}[data-theme=signal] .nm{font-weight:500}[data-theme=signal] .item button{padding-block:14px}
+
+/* 시안 C ledger: 재료를 열로 읽는 표 */
+[data-theme=ledger]{--bg:#fbfbf9;--soft:#eff0ec;--line:#d9dcd6;--brand:#17191c;--ink:#17191c;--navh:48px}
+[data-theme=ledger] section+section{box-shadow:none;margin-top:14px}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}.tbl thead td{width:auto}.tbl thead th{width:38px;padding:0 0 7px;font-size:10px;line-height:1.2;letter-spacing:-.02em;font-weight:500;color:var(--sub);vertical-align:top;text-align:center;overflow-wrap:normal}.tbl thead th:last-child{width:46px;padding-right:6px}.tbl thead .i{font-size:23px;margin:0 auto 4px;color:var(--ink);--ibg:var(--bg)}
+.tbl tbody tr{border-top:1px solid var(--line)}.tbl .item button{display:block;padding:12px 8px 12px var(--pad);min-height:56px}.tbl .item th{font-weight:400;text-align:left}.tbl .nm{display:block;font-size:16px}.tbl .sub{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.tbl .pr{font-size:14px;font-weight:600;margin:0}
+.c{text-align:center;position:relative;color:var(--ink)}.c .i{font-size:20px;margin:0 auto}.c.unknown .i{color:var(--ask)}.c.sp{padding-right:6px}.c.sp b{color:var(--bad);font-size:17px}.tbl .on{background:#e3e6df}.has .on:not(.no) .i{color:var(--bad)}.pendc{font-size:13px;font-weight:600;color:var(--ask);text-align:center;padding:0 8px;line-height:1.35}
+[data-theme=ledger] .item.has .nm{text-decoration:line-through;text-decoration-thickness:1px}
+
+/* 시안 D rail: 왼쪽 분류 + 두 칸 사진. 매장 태블릿 테이블오더 구조 */
+[data-theme=rail]{--brand:#0b2540}
+[data-theme=rail] #app{display:grid;grid-template-columns:80px minmax(0,1fr);max-width:960px}[data-theme=rail] .top{grid-column:1/-1;background:var(--brand);color:#fff}[data-theme=rail] .top :is(.about,.how){color:#d5dfea}[data-theme=rail] .lang{background:#ffffff24;color:#fff;--ibg:transparent}
+[data-theme=rail] .tabs{display:block;align-self:start;height:calc(100vh - 74px);height:calc(100dvh - 74px);background:var(--soft);border:0;overflow-y:auto}[data-theme=rail] .scr{flex-direction:column;gap:0;padding:0;-webkit-mask:none;mask:none}[data-theme=rail] .more{display:none}
+[data-theme=rail] .tabs a{justify-content:flex-start;white-space:normal;font-size:13px;line-height:1.3;padding:14px 8px 14px 10px;min-height:64px}[data-theme=rail] .tabs a[aria-current]{background:#fff;box-shadow:inset 4px 0 #005eb8}
+[data-theme=rail]{--pad:14px}[data-theme=rail] section+section{box-shadow:none;margin-top:6px}[data-theme=rail] .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:20px 12px;padding:10px var(--pad) 0}
+[data-theme=rail] .item button{flex-direction:column-reverse;justify-content:flex-end;gap:9px;padding:0;height:100%}[data-theme=rail] .tx{flex:none;width:100%}[data-theme=rail] .ph{width:100%;height:auto;aspect-ratio:4/3}[data-theme=rail] .nm{font-size:16px}[data-theme=rail] .tags{gap:4px 10px;margin-top:7px}[data-theme=rail] .tag{flex-wrap:wrap;overflow-wrap:normal;column-gap:5px;row-gap:0}[data-theme=rail] .tag small{font-size:12px}[data-theme=rail] .tag.pend{flex-wrap:nowrap;font-size:13px;line-height:17px}
+[data-theme=rail] .item.nopic{grid-column:1/-1}[data-theme=rail] footer{background:none}[data-theme=rail] .legend{--ibg:#fff}
+
+@media(min-width:700px){[data-theme=signal] .list{display:grid;grid-template-columns:1fr 1fr}.tbl thead th{width:64px;font-size:13px}.tbl thead th:last-child{width:72px}[data-theme=rail] #app{grid-template-columns:140px minmax(0,1fr)}[data-theme=rail] .tabs a{font-size:16px;padding-inline:18px}[data-theme=rail] .list{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}[data-theme=rail] .item.nopic{grid-column:auto}}

@@ -1,0 +1,13 @@
+{
+ "ios": [
+  {
+   "id": "26.5-17-firsts-i",
+   "runner": "macos-26-intel",
+   "xcode": "26.6",
+   "ios": "26.5",
+   "dev": "iPhone 17",
+   "scenes": "wk:new:sample:en:firsts:text=150 wk:lab:jump:en:firsts:text=150"
+  }
+ ],
+ "android": []
+}

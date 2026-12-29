@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>plain</title>
+<style>body{margin:0;font:16px sans-serif}.item button{display:block;width:100%;height:90px;text-align:left}.dock{position:fixed;left:0;right:0;bottom:0;height:60px;background:#ddd}dialog{position:fixed;margin:auto auto 0;width:100%;max-width:none;height:50vh;border:0;box-sizing:border-box}html.lock{overflow:hidden}.tabs{position:sticky;top:0;background:#fff}</style></head>
+<body><nav class="tabs"><a href="#">a</a><a href="#">b</a></nav><div id="list"></div><div class="dock"><button data-open="lang">lang</button></div><dialog id="sheet"></dialog><dialog id="two"></dialog>
+<script>
+// 메뉴판 코드 없이 긴 본문, 창, 뒤로가기 기록만. m 에 l=html overflow:hidden, t=touchmove 막기, n=창 두 겹, c=cancel 을 막고 history.back, h=닫힌 뒤 우리가 history.go
+const m=new URLSearchParams(location.search).get('m')||'',$=s=>document.querySelector(s),A=$('#sheet'),B=$('#two');
+$('#list').innerHTML=Array.from({length:80},(_,i)=>`<div class="item"><button data-item="${i}">item ${i}</button></div>`).join('');
+const hold=e=>{if(e.cancelable)e.preventDefault()};
+const on=()=>{if(m.includes('l'))document.documentElement.classList.add('lock');if(m.includes('t'))document.addEventListener('touchmove',hold,{passive:false})};
+const off=()=>{document.documentElement.classList.remove('lock');document.removeEventListener('touchmove',hold)};
+let depth=0;
+function show(d){depth=d;A.className="v-"+d;if(d===1){if(B.open)B.close();A.innerHTML='<h2>item</h2><button data-open="staff">staff</button> <button data-close>x</button>'}
+ if(d===2){if(m.includes('n')){B.innerHTML='<h2>staff</h2><button data-close>x</button>';B.showModal();return}A.innerHTML='<h2>staff</h2><button data-close>x</button>'}
+ if(!A.open){A.showModal();on()}}
+function hide(){depth=0;if(B.open)B.close();if(A.open)A.close();off()}
+addEventListener('popstate',e=>{const d=e.state?.d||0;d?show(d):hide()});
+A.addEventListener('close',()=>{if(!depth)return;const n=history.state?.d||0;depth=0;off();if(n&&m.includes('h'))history.go(-n)});
+if(m.includes('c'))for(const d of [A,B])d.addEventListener('cancel',e=>{e.preventDefault();history.back()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('close'in b.dataset)return history.back();const d=b.dataset.open==='staff'?2:1;history.pushState({d},'');show(d)});
+</script></body></html>
